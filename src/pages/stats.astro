@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Stats" description="Live stats about Jay Soni — AI/ML engineer — and jaysoni.dev: age, GitHub activity, chess and site numbers.">
+  <PageHeader title="Stats" kicker="Numbers, counters and a live look at this repository." />
+
+  <!-- About me -->
+  <section data-reveal class="card rounded-2xl p-6 shadow-soft">
+    <h2 class="font-display text-xl font-bold">Some stats about me</h2>
+    <table class="mt-4 w-full text-sm">
+      <tbody>
+        <tr class="border-b border-line/60">
+          <td class="py-3 pr-4 w-2/5 text-ink-2">Current age</td>
+          <td class="py-3 font-mono leading-relaxed" id="age-live">counting…</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 text-ink-2">Current city</td>
+          <td class="py-3">Bengaluru, India</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- This site / GitHub repo -->
+  <section data-reveal class="card mt-8 rounded-2xl p-6 shadow-soft">
+    <h2 class="font-display text-xl font-bold">Some stats about this site</h2>
+    <table class="mt-4 w-full text-sm">
+      <tbody id="repo-stats">
+        <tr class="border-b border-line/60"><td class="py-3 pr-4 w-3/5 text-ink-2">Number of people watching this repository</td><td class="py-3 font-mono" data-key="subscribers_count">…</td></tr>
+        <tr class="border-b border-line/60"><td class="py-3 pr-4 text-ink-2">Number of forks</td><td class="py-3 font-mono" data-key="forks">…</td></tr>
+        <tr class="border-b border-line/60"><td class="py-3 pr-4 text-ink-2">Number of linter warnings</td><td class="py-3 font-mono">0</td></tr>
+        <tr class="border-b border-line/60"><td class="py-3 pr-4 text-ink-2">Open GitHub issues</td><td class="py-3 font-mono" data-key="open_issues_count">…</td></tr>
+        <tr class="border-b border-line/60"><td class="py-3 pr-4 text-ink-2">Last updated at</td><td class="py-3 font-mono" data-key="pushed_at" data-date="1">…</td></tr>
+        <tr><td class="py-3 pr-4 text-ink-2">Lines of code powering this website</td><td class="py-3 font-mono"><a href="https://github.com/jaysoni-india/jaysoni-india.github.io/graphs/contributors" target="_blank" rel="noreferrer" class="text-accent hover:underline">see the graph</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Chess -->
+  <section data-reveal class="card mt-8 rounded-2xl p-6 shadow-soft">
+    <h2 class="font-display text-xl font-bold">Some stats about <span class="text-accent">Chess</span></h2>
+    <table class="mt-4 w-full text-sm">
+      <tbody>
+        <tr class="border-b border-line/60"><td class="py-3 pr-4 w-3/5 text-ink-2">Rapid Rating</td><td class="py-3 font-mono">1224</td></tr>
+        <tr><td class="py-3 pr-4 text-ink-2">Match Won / Loss / Draw</td><td class="py-3 font-mono">285 / 241 / 23</td></tr>
+      </tbody>
+    </table>
+  </section>
+</BaseLayout>
+
+<script>
+  // live age counter (born 1997-03-01T01:24)
+  const el = document.getElementById('age-live');
+  const tick = () => {
+    if (!el) return;
+    const now = Date.now();
+    const start = Date.UTC(1997, 2, 1, 1, 24);
+    let rem = now - start;
+    const years = Math.floor(rem / (365.2425 * 86400e3));
+    rem -= years * 365.2425 * 86400e3;
+    const months = Math.floor(rem / (30.4368 * 86400e3));
+    rem -= months * 30.4368 * 86400e3;
+    const days = Math.floor(rem / 86400e3);
+    rem -= days * 86400e3;
+    const hours = Math.floor(rem / 3600e3);
+    rem -= hours * 3600e3;
+    const minutes = Math.floor(rem / 60e3);
+    rem -= minutes * 60e3;
+    const seconds = Math.floor(rem / 1e3);
+    const millis = rem % 1000;
+    el.textContent =
+      `${years} years, ${months} months, ${days} days, ` +
+      `${hours} hours, ${minutes} minutes, ${seconds} seconds, ${millis} milliseconds`;
+  };
+  tick();
+  setInterval(tick, 50);
+
+  // GitHub repo stats
+  fetch('https://api.github.com/repos/jaysoni-india/jaysoni-india.github.io')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      for (const td of document.querySelectorAll('#repo-stats [data-key]')) {
+        const key = td.getAttribute('data-key')!;
+        if (!(key in data)) continue;
+        let value: string | number = data[key];
+        if (td.hasAttribute('data-date')) {
+          value = new Date(value).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        }
+        const link = document.createElement('a');
+        link.href = 'https://github.com/jaysoni-india/jaysoni-india.github.io';
+        link.className = 'text-accent hover:underline';
+        link.textContent = String(value);
+        td.replaceChildren(link);
+      }
+    })
+    .catch(() => {
+      for (const td of document.querySelectorAll('#repo-stats [data-key]')) td.textContent = 'n/a';
+    });
+</script>

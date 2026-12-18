@@ -1,0 +1,19 @@
+---
+// Hand-drawn monogram: a "JS" glyph inside a routed square. Authored as SVG
+// paths, not generated imagery.
+interface Props { class?: string }
+const { class: className = 'h-9 w-9' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="jsl-g" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5b8def"></stop>
+      <stop offset="0.55" stop-color="#a78bfa"></stop>
+      <stop offset="1" stop-color="#34d399"></stop>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" stroke="url(#jsl-g)" stroke-width="4"></rect>
+  <path d="M24 19v21.5c0 3.6-2.6 5.5-6 5.5-2.2 0-4-.8-5-2.2" stroke="url(#jsl-g)" stroke-width="4.5" stroke-linecap="round"></path>
+  <path d="M40 24.5c1-2.6 3.4-4.2 6.6-4.2 3.6 0 6.4 2 6.4 5.4 0 7.6-13 5.6-13 13.6 0 4.2 3.2 6.9 7.6 6.9 3.4 0 6-1.7 7-4.4" stroke="url(#jsl-g)" stroke-width="4.5" stroke-linecap="round"></path>
+</svg>

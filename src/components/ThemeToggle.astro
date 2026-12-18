@@ -1,0 +1,40 @@
+<button
+  data-theme-toggle
+  type="button"
+  aria-label="Toggle dark mode"
+  class="group relative h-10 w-10 rounded-full border border-line bg-card inline-flex items-center justify-center overflow-hidden hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 transition-all"
+>
+  <svg data-theme-sun class="absolute h-5 w-5 text-amber-500 transition-all duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4.5"></circle>
+    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M19.8 4.2L18 6M6 18l-1.8 1.8"></path>
+  </svg>
+  <svg data-theme-moon class="absolute h-5 w-5 text-indigo-300 scale-0 -rotate-90 transition-all duration-500" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7.2 7.2 0 0 0 9.8 9.8z"></path>
+  </svg>
+</button>
+
+<script>
+  const apply = (dark: boolean) => {
+    document.documentElement.classList.toggle('dark', dark);
+    for (const btn of Array.from(document.querySelectorAll('[data-theme-toggle]'))) {
+      const sun = btn.querySelector('[data-theme-sun]');
+      const moon = btn.querySelector('[data-theme-moon]');
+      sun?.classList.toggle('scale-0', dark);
+      sun?.classList.toggle('rotate-90', dark);
+      sun?.classList.toggle('scale-100', !dark);
+      sun?.classList.toggle('rotate-0', !dark);
+      moon?.classList.toggle('scale-100', dark);
+      moon?.classList.toggle('rotate-0', dark);
+      moon?.classList.toggle('scale-0', !dark);
+      moon?.classList.toggle('-rotate-90', !dark);
+    }
+  };
+  apply(document.documentElement.classList.contains('dark'));
+  for (const btn of Array.from(document.querySelectorAll('[data-theme-toggle]'))) {
+    btn.addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
+      apply(dark);
+    });
+  }
+</script>
