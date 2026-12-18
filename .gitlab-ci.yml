@@ -1,0 +1,79 @@
+# Pipeline: setup → lint → test → build → deploy
+# Deploys to production (GitHub Pages) only when lint + tests pass.
+stages:
+  - setup
+  - lint
+  - test
+  - build
+  - deploy
+
+default:
+  image: oven/bun:1
+  before_script:
+    - bun install --frozen-lockfile
+  cache:
+    key:
+      files:
+        - bun.lock
+    paths:
+      - node_modules/
+
+setup:
+  stage: setup
+  script:
+    - bun install --frozen-lockfile
+    - bun pm cache | true
+
+lint:
+  stage: lint
+  script:
+    - bun run lint
+    - bun run lint:astro
+
+test:unit:
+  stage: test
+  script:
+    - bun run test
+
+# E2E runs the real site in headless Chromium via Playwright.
+test:e2e:
+  stage: test
+  image: oven/bun:1
+  variables:
+    GITLAB_FEATURES: ''
+  before_script:
+    - bun install --frozen-lockfile
+    - bun run e2e:install
+  script:
+    - bun run test:e2e
+
+build:
+  stage: build
+  script:
+    - bun run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# Production deploy to GitHub Pages (gh-pages branch).
+# Needs CI/CD variable GITHUB_TOKEN (repo scope, read+write) — the deployed
+# site is published by GitHub Pages from that branch.
+deploy:
+  stage: deploy
+  image: alpine/git:latest
+  needs: [lint, test:unit, test:e2e, build]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  environment:
+    name: production
+    url: https://jaysoni.dev
+  script:
+    - cd dist
+    - touch .nojekyll CNAME
+    - git init -b gh-pages
+    - git config user.email "ci@example.com"
+    - git config user.name "GitLab CI"
+    - git add -A
+    - git commit -m "Deploy ${CI_COMMIT_SHORT_SHA} from ${CI_COMMIT_BRANCH}"
+    - git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/jaysoni-india/jaysoni-india.github.io.git" gh-pages

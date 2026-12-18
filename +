@@ -1,0 +1,74 @@
+Jay Soni
+AI ML Platform Engineer · Machine Learning & MLOps
+Bengaluru, India · +91-7974898781 ·hi@jaysoni.dev ·jaysoni.dev ·linkedin.com/in/jaysoniindia (@jaysoniindia) ·github.com/jaysoni-india (@jaysoniindia) ·blogs.jaysoni.dev
+
+P RO F ES S I O N A L S U M M A RY
+AI ML Platform Engineer with 6+ years of experience building and operating machine-learning systems in production — computer-vision models, data
+pipelines, model training/evaluation and deployment on AWS and on-prem. MS in Data Science (University of Arizona). Combines hands-on ML
+engineering with full-stack delivery (Python, Django, Angular, Docker, CI/CD) to take models from prototype to monitored production systems for
+fintech, telecom and consumer platforms.
+
+CORE SKILLS
+Machine Learning: Machine Learning, Deep Learning, Computer Vision (object detection), TensorFlow, Keras, NumPy, Jupyter, feature engineering,
+model training & evaluation, A/B evaluation
+MLOps & Platforms: Model deployment & serving, ML data pipelines, experiment tracking, monitoring, Docker, Kubernetes, CI/CD (GitLab CI /
+Bitbucket), AWS (EC2/S3/IAM/CloudOps), on-prem infrastructure migration
+Languages & Engineering: Python, SQL (MySQL/SQLite3), Bash/Linux, REST APIs, microservices (Spring Boot), Django, Angular 2+,
+TypeScript/JavaScript, Git, Agile/Scrum
+
+P RO F ES S I O N A L E X P E R I E N C E
+
+Sensonic GmbH, Vienna, Austria — AI ML Platform Engineer
+
+Jan 2024 – Present · Remote
+
+Built and deployed a computer-vision object-detection model (elephant detection system) into production, from data pipeline to inference serving.
+Owned the migration of the customer-facing data-hub platform from AWS to on-prem, keeping ML/data workloads and SLAs stable through the
+cutover.
+Engineered the data-engineering libraries and internal ML/data tooling used across company dev teams, cutting duplicated pipeline work.
+Automated release pipelines (multi-lingual documentation publishing) with CI, reducing release effort across teams.
+
+Kaizen Health, Chicago, USA — Senior Software Engineer
+
+Jan 2022 – Jan 2024
+
+Built a realtime analytics platform and dashboards processing high-volume fleet/telematics data for cab drivers across the USA.
+Designed a softphone with realtime call queueing over WebRTC/WebSocket, including call routing and event streaming for downstream analytics.
+Developed and integrated a ticketing system with workflow automation, feeding structured event data to reporting pipelines.
+Delivered production call-center infrastructure supporting enterprise customers end to end.
+
+Tata Consultancy Services (TCS) — Software Engineer
+
+Jun 2019 – Jul 2021
+
+Credit-Suisse: built highly scalable, secure wealth-management services — Spring Boot microservices, state management and Python automation
+for data/validation workflows.
+Asana: selected for POCs of highly scalable applications for a new strategic client; prototyped data-handling architectures under load.
+Adobe: enterprise application development on the Salesforce platform (EAS) with process/automation workflows.
+
+K E Y A I / M L P ROJ EC T S
+Elephant Detection System (Computer Vision): end-to-end object-detection model — data collection, annotation, training, evaluation and
+production inference deployment (Sensonic).
+Realtime Fleet Analytics Platform: high-volume telematics ingestion with realtime operational dashboards for a nationwide cab fleet (Kaizen
+Health).
+On-Prem ML Data Platform Migration: replatformed customer-facing data-hub from AWS to on-prem with zero data loss (Sensonic).
+
+E D U C AT I O N
+2024
+
+MS, Data Science — University of Arizona, USA
+
+2019
+
+B.E., Computer Science (Honours) — RGPV, India
+
+C E RT I F I C AT I O N S
+AWS Cloud Architect (2024) · AWS Cloud Practitioner (2022)
+Machine Learning · ML with Python · Deep Learning A-Z: Neural Networks · AI for Everyone (Coursera)
+Kubernetes: Getting Started · Docker (Udemy) · EC-Council Certified Ethical Hacker (2024)
+
+AWA R D S & R EC O G N I T I O N
+Runner-up, TCS Best Ethical Hacker / CTF 2K19 · Salesforce Apex Specialist (2019)
+Winner, Udaan 2K18 & 2K19 engineering project competitions (IPS Academy) · Co-founder, GoClever IT Consultancy
+
+

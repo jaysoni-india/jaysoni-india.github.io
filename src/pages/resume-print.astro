@@ -1,0 +1,165 @@
+---
+// Standalone ATS-friendly print view used to generate public/resume.pdf:
+//   1. npx astro build
+//   2. google-chrome / CDP: print "http://localhost:4321/resume-print" → public/resume.pdf
+// A4, one page, ML/MLOps-focused, PDF-only (live /resume keeps full history).
+---
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Jay Soni — AI ML Platform Engineer Resume</title>
+    <style>
+      @page { size: A4; margin: 8mm 9mm; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, "Segoe UI", Calibri, Arial, sans-serif;
+        color: #111827; font-size: 8.9pt; line-height: 1.34;
+      }
+      a { color: #111827; text-decoration: none; }
+      header { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #4f46e5; padding-bottom: 6px; }
+      header svg { flex: none; }
+      h1 { font-size: 17pt; letter-spacing: -0.4px; }
+      .role { font-size: 10pt; color: #4f46e5; font-weight: 600; margin-top: 1px; }
+      .contact { margin-top: 2px; font-size: 8.1pt; color: #374151; }
+      .contact a { color: #4f46e5; }
+      h2 {
+        font-size: 9.2pt; text-transform: uppercase; letter-spacing: 1.4px;
+        color: #4f46e5; margin: 7px 0 3px; padding-bottom: 1.5px; border-bottom: 1.2px solid #c7d2fe;
+      }
+      .job { margin-bottom: 4px; }
+      .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .org { font-weight: 700; font-size: 9.9pt; }
+      .dates { font-size: 8.2pt; color: #4b5563; white-space: nowrap; }
+      ul { padding-left: 13px; margin-top: 1px; }
+      li { margin-bottom: 0; }
+      .skills p { margin-bottom: 2px; }
+      .skills b { display: inline-block; min-width: 88px; }
+      table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+      td { padding: 2px 4px; }
+      .edu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 3px; }
+      .edu-row .year { font-size: 8.2pt; color: #4b5563; white-space: nowrap; }
+      .cert-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 1.5px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4f46e5"></stop>
+            <stop offset="0.55" stop-color="#8b5cf6"></stop>
+            <stop offset="1" stop-color="#10b981"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="16" stroke="url(#g)" stroke-width="4"></rect>
+        <path d="M24 19v21.5c0 3.6-2.6 5.5-6 5.5-2.2 0-4-.8-5-2.2" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round"></path>
+        <path d="M40 24.5c1-2.6 3.4-4.2 6.6-4.2 3.6 0 6.4 2 6.4 5.4 0 7.6-13 5.6-13 13.6 0 4.2 3.2 6.9 7.6 6.9 3.4 0 6-1.7 7-4.4" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round"></path>
+      </svg>
+      <div>
+        <h1>Jay Soni</h1>
+        <p class="role">AI ML Platform Engineer · Machine Learning &amp; MLOps</p>
+        <p class="contact">
+          Bengaluru, India · <a href="tel:+917974898781">+91-7974898781</a> ·
+          <a href="mailto:hi@jaysoni.dev">hi@jaysoni.dev</a> ·
+          <a href="https://jaysoni.dev">jaysoni.dev</a> ·
+          <a href="https://www.linkedin.com/in/jaysoniindia">linkedin.com/in/jaysoniindia</a> (@jaysoniindia) ·
+          <a href="https://github.com/jaysoni-india">github.com/jaysoni-india</a> (@jaysoni-india) ·
+          <a href="https://blogs.jaysoni.dev">blogs.jaysoni.dev</a>
+        </p>
+      </div>
+    </header>
+
+    <h2>Professional Summary</h2>
+    <p>
+      AI ML Platform Engineer with 6+ years of experience building and operating machine-learning systems in
+      production — vision-based models, large-scale time-series data processing, model training/evaluation and
+      deployment on AWS and on-prem. Designed and stood up MLOps infrastructure from scratch. MS in Data Science
+      (University of Arizona). Combines hands-on ML engineering with full-stack delivery (Python, Django, Angular,
+      Docker, CI/CD) to take models from prototype to monitored production systems for fintech, telecom and
+      consumer platforms.
+    </p>
+
+    <h2>Core Skills</h2>
+    <div class="skills">
+      <p><b>Machine Learning:</b> Machine Learning, Deep Learning, Computer Vision — object detection &amp; vision-based models, Time-Series Analysis, TensorFlow, Keras, NumPy, Jupyter, feature engineering, model training &amp; evaluation, A/B evaluation</p>
+      <p><b>ML Ops &amp; Platforms:</b> Building MLOps pipelines from scratch, model deployment &amp; serving, ML data pipelines, large-scale time-series data processing, experiment tracking, model monitoring, Docker, Kubernetes, CI/CD (GitLab CI / Bitbucket), AWS (EC2/S3/IAM/CloudOps), on-prem infrastructure migration</p>
+      <p><b>Languages &amp; Engineering:</b> Python, SQL (MySQL/SQLite3), Bash/Linux, REST APIs, microservices (Spring Boot), Django, Angular 2+, TypeScript/JavaScript, Git, Agile/Scrum</p>
+    </div>
+
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="org">Sensonic GmbH, Vienna, Austria — AI ML Platform Engineer</span>
+        <span class="dates">Jan 2024 – Present · Remote</span>
+      </div>
+      <ul>
+        <li>Developed vision-based ML models end to end — data curation, annotation, training and evaluation — and deployed a computer-vision object-detection system (elephant detection) into production inference.</li>
+        <li>Built the company's MLOps stack from scratch: containerized (Docker) model serving, CI/CD for models, experiment tracking and runtime monitoring for deployed ML workloads.</li>
+        <li>Owned the migration of the customer-facing data-hub platform from AWS to on-prem, keeping ML/data workloads and SLAs stable through the cutover.</li>
+        <li>Engineered the data-engineering libraries and internal ML/data tooling used across company dev teams, cutting duplicated pipeline work.</li>
+        <li>Automated release pipelines (multi-lingual documentation publishing) with CI, reducing release effort across teams.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="org">Kaizen Health, Chicago, USA — Senior Software Engineer</span>
+        <span class="dates">Jan 2022 – Jan 2024</span>
+      </div>
+      <ul>
+        <li>Engineered high-volume, large-scale time-series data processing pipelines for nationwide fleet telematics — ingestion, aggregation and analytics over continuous vehicle data streams.</li>
+        <li>Built realtime operational dashboards on top of the time-series platform, surfacing fleet-wide health and efficiency insights across the USA.</li>
+        <li>Designed a softphone with realtime call queueing over WebRTC/WebSocket, including call routing and event streaming for downstream analytics.</li>
+        <li>Developed and integrated a ticketing system with workflow automation, feeding structured event data to reporting pipelines; delivered production call-center infrastructure end to end.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="org">Tata Consultancy Services (TCS) — Software Engineer</span>
+        <span class="dates">Jun 2019 – Jul 2021</span>
+      </div>
+      <ul>
+        <li>Credit-Suisse: built highly scalable, secure wealth-management services — Spring Boot microservices, state management and Python automation for data/validation workflows.</li>
+        <li>Asana: selected for POCs of highly scalable applications for a new strategic client; prototyped data-handling architectures under load.</li>
+        <li>Adobe: enterprise application development on the Salesforce platform (EAS) with process/automation workflows.</li>
+      </ul>
+    </div>
+
+    <h2>Key AI/ML Projects</h2>
+    <ul>
+      <li><b>Vision-Based Elephant Detection System (Computer Vision):</b> end-to-end object-detection model — data collection, annotation, training, evaluation and production inference deployment (Sensonic).</li>
+      <li><b>Large-Scale Time-Series Fleet Analytics Platform:</b> high-volume continuous telemetry ingestion with realtime operational dashboards for a nationwide cab fleet (Kaizen Health).</li>
+      <li><b>MLOps from Scratch + On-Prem ML Data Platform Migration:</b> stood up model CI/CD, containerized serving and monitoring; replatformed customer-facing data-hub from AWS to on-prem with zero data loss (Sensonic).</li>
+    </ul>
+
+    <h2>Certifications (Expert / Professional)</h2>
+    <div>
+      <div class="cert-row"><span>CKAD: Certified Kubernetes Application Developer (CNCF)</span><span class="dates">Nov 2023</span></div>
+      <div class="cert-row"><span>AWS Certified Solutions Architect – Professional</span><span class="dates">Oct 2023</span></div>
+      <div class="cert-row"><span>AWS Certified Machine Learning – Specialty</span><span class="dates">Jun 2022</span></div>
+      <div class="cert-row"><span>EC-Council Certified Ethical Hacker — CEH v12 (Expert)</span><span class="dates">Feb 2022</span></div>
+    </div>
+
+    <h2>Awards</h2>
+    <ul>
+      <li>Winner, TCS Best Ethical Hacker / CTF 2K19 · Salesforce Apex Specialist (2019)</li>
+      <li>Winner, Udaan 2K18 &amp; 2K19 engineering project competitions (IPS Academy)</li>
+    </ul>
+
+    <div>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <span><b>MS, Data Science</b> — University of Arizona, USA</span>
+        <span class="year">2024</span>
+      </div>
+      <div class="edu-row">
+        <span><b>B.E., Computer Science (Honours)</b> — RGPV, India</span>
+        <span class="year">2019</span>
+      </div>
+    </div>
+  </body>
+</html>

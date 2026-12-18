@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { jobs, education, skills, skillCategories, courses } from '../lib/resumeData';
+
+const colorOf = (name: string) => skillCategories.find((c) => c.name === name)?.color ?? '#5b8def';
+
+const achievements = [
+  { year: '2024', name: 'Certification', desc: 'EC council, Certified Ethical Hacker', org: 'Sensonic GmbH', link: 'https://sensonic.com/' },
+  { year: '2024', name: 'Certification', desc: 'AWS Cloud Architect', org: 'Sensonic GmbH', link: 'https://sensonic.com/' },
+  { year: '2022', name: 'Certification', desc: 'AWS Cloud Practitioner', org: 'Login Soft Pvt. Ltd.', link: 'https://loginsoft.com/' },
+  { year: '2021', name: 'Agile/Design Thinking Practitioner', desc: 'Became a young Agile/Design Thinking/DevOps ninja to promote awareness of best practices within the organization', org: 'TCS', link: 'https://www.TCS.com/' },
+  { year: '2020', name: 'IEvolve Specialist', desc: 'Raised T-Factor to 3+ within 1.5 years by completing 200+ courses/trainings/workshops', org: 'TCS', link: 'https://www.TCS.com/' },
+  { year: '2019', name: 'Winner BEH', desc: 'Runner-up in CTF (Catch the Flag), Best Ethical Hacker 2K19 competition', org: 'TCS', link: 'https://www.TCS.com/' },
+  { year: '2019', name: 'Apex Specialist', desc: 'Became a Salesforce Apex specialist within 1 month', org: 'Salesforce', link: 'https://www.salesforce.com/' },
+  { year: '2019', name: 'Winner Udaan 2K19', desc: 'Runner-up in the Engineering Major Project Competition', org: 'IPS Academy', link: 'https://ies.ipsacademy.com/' },
+  { year: '2018', name: 'Winner Moonstone', desc: '1st position in the inter-college hackathon (website building competition)', org: 'Medi-Caps University', link: 'https://medicaps.com/' },
+  { year: '2018', name: 'Winner Udaan 2K18', desc: '1st position in the Engineering Minor Project Competition', org: 'IPS Academy', link: 'https://ies.ipsacademy.com/' },
+  { year: '2012', name: 'Winner International Maths Olympiad', desc: '—', org: 'Silverzone', link: 'https://silverzone.com/' },
+];
+
+const sections = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'courses', label: 'Courses' },
+];
+---
+
+<BaseLayout title="Resume" description="Jay Soni's resume — AI ML Platform Engineer at Sensonic GmbH. Production ML, MLOps platforms, LLM systems and full-stack engineering.">
+  <PageHeader
+    title="Resume"
+    kicker="Fullstack engineering · Python / Angular 2+ / AWS · Machine Learning"
+  />
+
+  <div data-reveal class="mb-10 flex flex-wrap items-center gap-3 print:hidden">
+    <a
+      href="/resume.pdf"
+      target="_blank"
+      rel="noreferrer"
+      class="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-lift transition-all hover:-translate-y-0.5"
+      style="background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));"
+    >
+      📄 Résumé for recruiters (PDF)
+    </a>
+    <span class="text-sm text-ink-2">Latest ML engineer resume — updated Dec 2026</span>
+  </div>
+
+  <nav data-reveal class="mb-12 flex flex-wrap gap-2" aria-label="Resume sections">
+    {
+      sections.map((s) => (
+        <a
+          href={`#${s.id}`}
+          class="rounded-full border border-line bg-card px-4 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:shadow-lift"
+        >
+          {s.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <!-- Experience -->
+  <section id="experience" class="scroll-mt-8">
+    <h2 class="font-display text-2xl font-bold tracking-tight">Experience (6+ years)</h2>
+    <ol class="relative mt-6 flex flex-col gap-8 border-l-2 border-line pl-6 sm:pl-8">
+      {
+        jobs.map((job, i) => (
+          <li data-reveal style={`transition-delay: ${i * 60}ms`} class="relative">
+            <span class="absolute -left-[calc(1.5rem+9px)] sm:-left-[calc(2rem+9px)] top-1.5 h-[18px] w-[18px] rounded-full border-4 border-surface bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-2)]" />
+            <article>
+              <header>
+                <h3 class="font-display text-lg font-bold">
+                  <a href={job.url} target="_blank" rel="noreferrer" class="text-accent hover:underline">{job.name}</a>
+                  <span class="text-ink-2 font-medium"> · {job.position}</span>
+                </h3>
+                <p class="mt-1 font-mono text-sm text-ink-2">
+                  {job.startDate} — {job.endDate ?? 'PRESENT'}
+                </p>
+              </header>
+              <ul class="mt-3 flex flex-col gap-1.5">
+                {job.highlights.map((h) => (
+                  <li class="flex gap-2 text-[0.95rem] leading-relaxed text-ink-2">
+                    <span class="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="scroll-mt-8 mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight">Education (Academics)</h2>
+    <div data-reveal class="card mt-6 overflow-x-auto rounded-2xl shadow-soft">
+      <table class="w-full min-w-[36rem] text-left text-sm">
+        <thead class="border-b border-line bg-surface-2/80 font-display">
+          <tr>
+            <th class="px-5 py-3.5">Year</th>
+            <th class="px-5 py-3.5">Degree / Standard</th>
+            <th class="px-5 py-3.5">Institute</th>
+            <th class="px-5 py-3.5">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            education.map((e) => (
+              <tr class="border-b border-line/60 last:border-0 transition-colors hover:bg-surface-2">
+                <td class="px-5 py-3.5 font-mono">{e.year}</td>
+                <td class="px-5 py-3.5">{e.degree}</td>
+                <td class="px-5 py-3.5">
+                  <a href={e.link} target="_blank" rel="noreferrer" class="text-accent hover:underline">{e.institute}</a>
+                </td>
+                <td class="px-5 py-3.5 font-medium">{e.grade}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="scroll-mt-8 mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight">Skills</h2>
+    <p class="mt-2 text-sm text-ink-2">
+      Note: I think these sections are silly, but everyone seems to have one. Here is a <em>mostly</em> honest overview of my skills.
+    </p>
+    <div data-reveal class="mt-6 flex flex-wrap gap-2" id="skill-filters">
+      {
+        ['All', ...skillCategories.map((c) => c.name)].map((name, i) => (
+          <button
+            type="button"
+            data-filter={name}
+            class:list={[
+              'skill-filter rounded-full border px-4 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:shadow-lift',
+              i === 0 ? 'border-accent bg-accent text-white' : 'border-line bg-card',
+            ]}
+          >
+            {name}
+          </button>
+        ))
+      }
+    </div>
+    <div data-reveal id="skill-list" class="mt-6 grid gap-3 sm:grid-cols-2">
+      {
+        skills.map((s) => {
+          const color = colorOf(s.category[0]);
+          return (
+            <div class="skill-item rounded-xl" data-categories={s.category.join(',')}>
+              <div class="flex items-center justify-between text-sm font-medium">
+                <span class="font-display">{s.title}</span>
+                <span class="font-mono text-xs text-ink-2">{s.competency} / 5</span>
+              </div>
+              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-surface-2">
+                <div
+                  class="skillbar-bar h-full rounded-full"
+                  data-w={`${(s.competency / 5) * 100}%`}
+                  style={`--w:${(s.competency / 5) * 100}%; background: linear-gradient(90deg, ${color}, color-mix(in oklab, ${color}, white 35%));`}
+                />
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="scroll-mt-8 mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight">Achievements / Awards / Certifications</h2>
+    <div data-reveal class="card mt-6 overflow-x-auto rounded-2xl shadow-soft">
+      <table class="w-full min-w-[40rem] text-left text-sm">
+        <thead class="border-b border-line bg-surface-2/80 font-display">
+          <tr>
+            <th class="px-5 py-3.5">Year</th>
+            <th class="px-5 py-3.5">Name</th>
+            <th class="px-5 py-3.5">Description</th>
+            <th class="px-5 py-3.5">Institute</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            achievements.map((a) => (
+              <tr class="border-b border-line/60 last:border-0 transition-colors hover:bg-surface-2">
+                <td class="px-5 py-3.5 font-mono">{a.year}</td>
+                <td class="px-5 py-3.5 font-medium whitespace-nowrap">{a.name}</td>
+                <td class="px-5 py-3.5 text-ink-2">{a.desc}</td>
+                <td class="px-5 py-3.5 whitespace-nowrap">
+                  <a href={a.link} target="_blank" rel="noreferrer" class="text-accent hover:underline">{a.org}</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="scroll-mt-8 mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight">Selected Courses</h2>
+    <p class="mt-2 text-sm text-ink-2">{courses.length} certificate courses completed — {courses.reduce((a, c) => a + c.total_duration_in_hrs, 0)}+ hours of study.</p>
+    <details data-reveal class="card group mt-6 rounded-2xl shadow-soft">
+      <summary class="cursor-pointer list-none px-6 py-4 font-medium marker:hidden">
+        <span class="inline-flex items-center gap-2">
+          Browse all courses
+          <span class="text-accent transition-transform group-open:rotate-90">›</span>
+        </span>
+      </summary>
+      <div class="grid gap-2 px-6 pb-6">
+        {
+          courses.map((c) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-lg px-3 py-2 transition-colors hover:bg-surface-2">
+              <a
+                href={c.certificate_link || c.course_link}
+                target="_blank"
+                rel="noreferrer"
+                class="font-medium hover:text-accent"
+              >
+                {c.title}
+              </a>
+              <span class="font-mono text-xs text-ink-2">{c.institute} · {c.total_duration_in_hrs} hrs · {c.end_date}</span>
+            </div>
+          ))
+        }
+      </div>
+    </details>
+  </section>
+
+  <div data-reveal class="mt-16 rounded-2xl border border-line bg-card p-6 text-center shadow-soft">
+    <a href="/contact" class="font-display text-lg font-bold hover:text-accent">
+      References are available upon request →
+    </a>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.skill-filter');
+  const items = document.querySelectorAll<HTMLElement>('.skill-item');
+
+  const setActive = (btn: HTMLElement) => {
+    for (const b of buttons) {
+      const on = b === btn;
+      b.classList.toggle('border-accent', on);
+      b.classList.toggle('bg-accent', on);
+      b.classList.toggle('text-white', on);
+      b.classList.toggle('border-line', !on);
+      b.classList.toggle('bg-card', !on);
+    }
+  };
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      setActive(btn);
+      for (const item of items) {
+        const cats = (item.dataset.categories ?? '').split(',');
+        const show = f === 'All' || cats.includes(f);
+        item.style.transition = 'opacity .4s ease, transform .4s ease';
+        item.style.opacity = show ? '1' : '0.12';
+        item.style.transform = show ? 'none' : 'scale(0.96)';
+      }
+    });
+  }
+</script>

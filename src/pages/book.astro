@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const types = [
+  { id: 'consult', label: 'Free tech consult', minutes: 30, note: 'Students · startups · side projects — no cost' },
+  { id: 'ai', label: 'AI/ML deep dive', minutes: 45, note: 'ML systems, pipelines, LLM/RAG design' },
+  { id: 'collab', label: 'Work / collaboration', minutes: 60, note: 'Projects, roles, partnerships' },
+];
+
+const slots = ['10:00', '11:30', '16:00', '18:00', '20:30']; // IST
+---
+
+<BaseLayout title="Book a Call" description="Book a free call with Jay Soni — expert AI/ML engineer. Pick a slot and the calendar invite lands in Jay's inbox automatically.">
+  <PageHeader
+    title="Book a Call with Jay"
+    kicker="Pick a meeting type, a day and a slot below. The invite is generated for you and sent to Jay at sonij74@outlook.com — then it lands in everyone's calendars."
+  />
+
+  <form id="book-form" data-reveal data-slots={JSON.stringify(slots)} class="card rounded-2xl p-6 shadow-soft sm:p-8">
+    <!-- 1. meeting type -->
+    <div>
+      <p class="font-display text-lg font-bold">
+        <span class="mr-2.5 font-mono text-sm text-accent">1</span>What's the call about?
+      </p>
+      <div class="mt-3 grid gap-3 sm:grid-cols-3" id="type-grid">
+        {
+          types.map((t, i) => (
+            <label
+              class:list={[
+                'type-chip group cursor-pointer rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-lift',
+                i === 0 ? 'border-accent bg-accent/10' : 'border-line bg-surface-2/40',
+              ]}
+            >
+              <input type="radio" name="type" value={t.id} class="sr-only" data-minutes={t.minutes} checked={i === 0} />
+              <span class="flex items-center justify-between font-display font-bold">
+                {t.label}
+                <span class="rounded-full bg-surface-2 px-2 py-0.5 font-mono text-[0.7rem] text-ink-2">{t.minutes}m</span>
+              </span>
+              <span class="mt-1 block text-xs leading-relaxed text-ink-2">{t.note}</span>
+            </label>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 2. day -->
+    <div class="mt-8">
+      <p class="font-display text-lg font-bold">
+        <span class="mr-2.5 font-mono text-sm text-accent">2</span>Pick a day <span class="text-sm font-normal text-ink-2">(IST · Mon–Fri)</span>
+      </p>
+      <div class="mt-3 flex gap-2 overflow-x-auto pb-2" id="day-grid"></div>
+    </div>
+
+    <!-- 3. slot -->
+    <div class="mt-8">
+      <p class="font-display text-lg font-bold">
+        <span class="mr-2.5 font-mono text-sm text-accent">3</span>Pick a time <span class="text-sm font-normal text-ink-2" id="local-tz"></span>
+      </p>
+      <div class="mt-3 flex flex-wrap gap-2" id="slot-grid"></div>
+    </div>
+
+    <!-- 4. details -->
+    <div class="mt-8">
+      <p class="font-display text-lg font-bold">
+        <span class="mr-2.5 font-mono text-sm text-accent">4</span>A bit about you
+      </p>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-medium">Your name</span>
+          <input name="name" required autocomplete="name" placeholder="Ada Lovelace"
+            class="mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/30" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium">Your email</span>
+          <input name="email" type="email" required autocomplete="email" placeholder="you@example.com"
+            class="mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/30" />
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-sm font-medium">Agenda / what should we talk about? <span class="text-ink-2">(optional)</span></span>
+          <textarea name="agenda" rows="3" placeholder="e.g. I'm building an ML pipeline for retail demand forecasting…"
+            class="mt-1.5 w-full resize-y rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/30"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
+      <p id="booking-summary" class="text-sm text-ink-2">Select a day and a time to see the summary.</p>
+      <button
+        type="submit"
+        class="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white shadow-lift transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+        style="background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));"
+        disabled
+      >
+        Generate invite
+        <span class="transition-transform group-hover:translate-x-1">→</span>
+      </button>
+    </div>
+  </form>
+
+  <!-- success panel -->
+  <section id="book-done" class="mt-8 hidden">
+    <div class="relative overflow-hidden rounded-2xl p-8 shadow-lift" style="background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));">
+      <p class="font-mono text-xs font-semibold tracking-widest text-white/80">CONFIRMED — INVITE READY</p>
+      <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl" id="done-headline">Your invite is ready to send</h2>
+      <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/90" id="done-summary"></p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a id="btn-mail" href="#" target="_blank" rel="noreferrer"
+          class="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900 shadow-soft transition-all hover:-translate-y-0.5">
+          ✉️ Email the invite to Jay
+          <span class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a id="btn-gcal" href="#" target="_blank" rel="noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10">
+          Add to Google Calendar
+        </a>
+        <a id="btn-outlook" href="#" target="_blank" rel="noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10">
+          Add to Outlook
+        </a>
+        <a id="btn-ics" href="#" download="jay-soni-meeting.ics"
+          class="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10">
+          Download .ics
+        </a>
+      </div>
+      <p class="mt-5 text-xs text-white/80">Tip: the .ics and calendar links include Jay (sonij74@outlook.com) as the organizer — sending the invite puts it on his calendar too.</p>
+      <button id="book-again" type="button" class="mt-4 text-xs font-medium text-white/80 underline hover:text-white">Book another slot</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('book-form') as HTMLFormElement;
+  const dayGrid = document.getElementById('day-grid')!;
+  const slotGrid = document.getElementById('slot-grid')!;
+  const typeGrid = document.getElementById('type-grid')!;
+  const summary = document.getElementById('booking-summary')!;
+  const submitBtn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  const done = document.getElementById('book-done')!;
+  const IST = 5.5 * 60; // minutes
+
+  const slotTimes: string[] = JSON.parse(form.dataset.slots!);
+
+  let day = '';
+  let slot = '';
+
+  function pad(n: number) { return String(n).padStart(2, '0'); }
+
+  // build next N weekdays
+  const days: Date[] = [];
+  const d = new Date();
+  while (days.length < 12) {
+    d.setDate(d.getDate() + 1);
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) continue;
+    days.push(new Date(d));
+  }
+  for (const dt of days) {
+    const key = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'day-chip shrink-0 rounded-xl border border-line bg-surface-2/40 px-4 py-3 text-center transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lift';
+    b.dataset.key = key;
+    b.innerHTML = `<span class="block font-mono text-[0.7rem] text-ink-2">${dt.toLocaleDateString(undefined, { month: 'short' })}</span>
+      <span class="block font-display font-bold">${dt.getDate()}</span>
+      <span class="block text-[0.7rem] text-ink-2">${dt.toLocaleDateString(undefined, { weekday: 'short' })}</span>`;
+    b.addEventListener('click', () => {
+      day = key;
+      dayGrid.querySelectorAll('.day-chip').forEach((el) => {
+        el.classList.add('bg-surface-2/40', 'border-line');
+        el.classList.remove('border-accent', 'bg-accent/10');
+        (el as HTMLElement).dataset.on = '';
+      });
+      b.classList.remove('bg-surface-2/40', 'border-line');
+      b.classList.add('border-accent', 'bg-accent/10');
+      b.dataset.on = '1';
+      update();
+    });
+    dayGrid.appendChild(b);
+  }
+  // default select first day
+  (dayGrid.firstElementChild as HTMLElement)?.click();
+
+  // slot chips
+  for (const s of slotTimes) {
+    const [h, m] = s.split(':').map(Number);
+    const local = new Date(Date.UTC(2026, 0, 5, h, m) - IST * 60000);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'slot-chip rounded-xl border border-line bg-surface-2/40 px-4 py-3 text-center transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lift';
+    b.dataset.slot = s;
+    b.innerHTML = `<span class="block font-mono font-bold">${s}</span><span class="block text-[0.7rem] text-ink-2">IST</span>
+      <span class="block text-[0.7rem] text-accent">${local.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })} yours</span>`;
+    b.addEventListener('click', () => {
+      slot = s;
+      slotGrid.querySelectorAll('.slot-chip').forEach((el) => {
+        el.classList.add('bg-surface-2/40', 'border-line');
+        el.classList.remove('border-accent', 'bg-accent/10');
+      });
+      b.classList.remove('bg-surface-2/40', 'border-line');
+      b.classList.add('border-accent', 'bg-accent/10');
+      update();
+    });
+    slotGrid.appendChild(b);
+  }
+
+  document.getElementById('local-tz')!.textContent =
+    `· shown in IST + your local time (${Intl.DateTimeFormat().resolvedOptions().timeZone})`;
+
+  typeGrid.addEventListener('change', () => {
+    typeGrid.querySelectorAll('.type-chip').forEach((el) => {
+      el.classList.remove('border-accent', 'bg-accent/10');
+      el.classList.add('border-line', 'bg-surface-2/40');
+    });
+    const checked = typeGrid.querySelector<HTMLInputElement>('input:checked')!.closest('label')!;
+    checked.classList.add('border-accent', 'bg-accent/10');
+    checked.classList.remove('border-line', 'bg-surface-2/40');
+    update();
+  });
+
+  function state() {
+    const t = typeGrid.querySelector<HTMLInputElement>('input[name=type]:checked')!;
+    const minutes = Number(t.dataset.minutes);
+    const [h, m] = slot.split(':').map(Number);
+    const ymd = day.split('-').map(Number);
+    const startUtc = Date.UTC(ymd[0], ymd[1] - 1, ymd[2], h, m) - IST * 60000;
+    const endUtc = startUtc + minutes * 60000;
+    return { minutes, startUtc, endUtc, typeLabel: t.closest('label')!.textContent!.trim().split(/\d+m/)[0].trim() };
+  }
+
+  function update() {
+    const ok = day && slot;
+    submitBtn.disabled = !ok;
+    if (!ok) {
+      summary.textContent = day ? 'Now pick a time.' : 'Select a day and a time to see the summary.';
+      return;
+    }
+    const s = state();
+    const start = new Date(s.startUtc);
+    summary.innerHTML = `<b>${day}</b> · <b>${slot}–${new Date(s.endUtc).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} IST</b> · ${s.typeLabel} (${s.minutes}m)
+      <span class="block text-xs mt-1 text-accent">≈ ${start.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} in your timezone</span>`;
+  }
+
+  function icsFor(name: string, email: string, agenda: string, s: ReturnType<typeof state>) {
+    const z = (utc: number) => new Date(utc).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const esc = (t: string) => t.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+    const desc = `Booked via jaysoni.dev/book\\nAttendee: ${name} <${email}>\\n${agenda ? 'Agenda: ' + agenda : ''}`;
+    return [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//jaysoni.dev//Book a Call//EN', 'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:book-${Date.now()}@jaysoni.dev`,
+      `DTSTAMP:${z(Date.now())}`,
+      `DTSTART:${z(s.startUtc)}`,
+      `DTEND:${z(s.endUtc)}`,
+      `SUMMARY:${esc('Call with Jay Soni — ' + s.typeLabel)}`,
+      `DESCRIPTION:${esc(desc)}`,
+      'LOCATION:Online (Google Meet / link follows by email)',
+      `ORGANIZER;CN=Jay Soni:mailto:sonij74@outlook.com`,
+      `ATTENDEE;CN=Jay Soni;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto:sonij74@outlook.com`,
+      `ATTENDEE;CN=${esc(name)};ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto:${email}`,
+      'STATUS:TENTATIVE', 'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+  }
+
+  const OUTLOOK = 'sonij74@outlook.com';
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = String(fd.get('name'));
+    const email = String(fd.get('email'));
+    const agenda = String(fd.get('agenda') ?? '');
+    const s = state();
+
+    const start = new Date(s.startUtc);
+    const when = `${start.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })} · ${slot}–${new Date(s.endUtc).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} IST`;
+    const subject = `Meeting invite: ${s.typeLabel} — ${name}`;
+    const body = `Hi Jay,\n\nI'd like to book a call.\n\n• Type: ${s.typeLabel} (${s.minutes} min)\n• When: ${when}\n• My name: ${name}\n• My email: ${email}\n• Agenda: ${agenda || '—'}\n\nThe .ics invite is attached/generated from jaysoni.dev/book. Please confirm!\n\n— ${name}`;
+
+    const mail = `mailto:${OUTLOOK}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gcal = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+      action: 'TEMPLATE',
+      text: `Call with Jay Soni — ${s.typeLabel}`,
+      dates: `${z(s.startUtc)}/${z(s.endUtc)}`,
+      details: `Booked via jaysoni.dev/book\nAttendee: ${name} <${email}>\n${agenda}`,
+      location: 'Online',
+      add: OUTLOOK,
+    }).toString() + '&sf=true';
+    const outlook = 'https://outlook.live.com/calendar/0/deeplink/compose?' + new URLSearchParams({
+      path: '/calendar/action/compose',
+      rru: 'addevent',
+      subject: `Call with Jay Soni — ${s.typeLabel}`,
+      startdt: new Date(s.startUtc).toISOString(),
+      enddt: new Date(s.endUtc).toISOString(),
+      to: OUTLOOK,
+      body: body,
+    }).toString();
+
+    // ics data uri
+    const ics = icsFor(name, email, agenda, s);
+    const blob = new Blob([ics], { type: 'text/calendar' });
+    (document.getElementById('btn-ics') as HTMLAnchorElement).href = URL.createObjectURL(blob);
+
+    (document.getElementById('btn-mail') as HTMLAnchorElement).href = mail;
+    (document.getElementById('btn-gcal') as HTMLAnchorElement).href = gcal;
+    (document.getElementById('btn-outlook') as HTMLAnchorElement).href = outlook;
+    document.getElementById('done-summary')!.textContent = `${when} · ${s.typeLabel} (${s.minutes}m) · invite will be sent to ${OUTLOOK} with you (${email}) as attendee.`;
+    document.getElementById('done-headline')!.textContent = `Almost done, ${name.split(' ')[0]}!`;
+
+    form.classList.add('hidden');
+    done.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('book-again')!.addEventListener('click', () => {
+    done.classList.add('hidden');
+    form.classList.remove('hidden');
+  });
+
+  function z(utc: number) {
+    return new Date(utc).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  }
+</script>

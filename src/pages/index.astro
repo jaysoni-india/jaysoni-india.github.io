@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const tiles = [
+  { label: 'Book a Call', href: '/book', desc: 'Pick a slot — the invite lands straight in Jay\'s inbox.', emoji: '📅' },
+  { label: 'About Me', href: '/about', desc: 'The long version — history, interests and the story in between.', emoji: '🙋' },
+  { label: 'Resume', href: '/resume', desc: '6+ years across AI/ML, fullstack, cloud and startups.', emoji: '📄' },
+  { label: 'Projects', href: '/projects', desc: 'A look at the 20+ things I\'ve shipped over the years.', emoji: '🚀' },
+  { label: 'Work with Me', href: '/work', desc: 'AI/ML engineering and consulting — including a free intro call.', emoji: '🤝' },
+  { label: 'Stats', href: '/stats', desc: 'Live counters, site numbers and a chess rating.', emoji: '📊' },
+];
+---
+
+<BaseLayout description="Jay Soni — expert AI/ML engineer building production ML systems, LLM pipelines and MLOps platforms. Bengaluru based full-stack AI engineer. Book a free intro call.">
+  <section class="pt-10 md:pt-16 pb-4">
+    <p class="animate-fade-up font-mono text-sm text-accent" style="animation-delay: 0.05s">~/jaysoni.dev</p>
+    <h1
+      class="animate-fade-up mt-3 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl"
+      style="animation-delay: 0.12s"
+    >
+      Hi, I'm <span class="bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-2)] to-[var(--color-accent-3)] bg-clip-text text-transparent">Jay Soni</span>.
+    </h1>
+    <p class="animate-fade-up mt-5 max-w-2xl text-lg leading-relaxed text-ink-2" style="animation-delay: 0.2s">
+      AI Engineer at Sensonic. I design, build and deploy production ML systems end to end — data
+      pipelines, model training and serving — with a full stack background in Angular&nbsp;2+,
+      Django and Ionic, and a bias for clean, well-documented, Agile code.
+    </p>
+    <div class="animate-fade-up mt-8 flex flex-wrap items-center gap-3" style="animation-delay: 0.28s">
+      <a
+        href="/book"
+        class="group inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-white shadow-lift transition-all hover:-translate-y-0.5 active:translate-y-0"
+        style="background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));"
+      >
+        Book a free intro call
+        <span class="transition-transform group-hover:translate-x-1">→</span>
+      </a>
+      <a
+        href="/resume"
+        class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0"
+      >
+        View my resume
+      </a>
+    </div>
+  </section>
+
+  <PageHeader title="About jaysoni.dev" kicker="An attractive, adaptable, statically produced site — originally a single page React app, now rebuilt with Astro and Tailwind CSS." />
+
+  <section class="grid gap-6 sm:grid-cols-2">
+    <article
+      data-reveal
+      class="card group flex flex-col gap-3 rounded-2xl p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift sm:col-span-2"
+    >
+      <h2 class="font-display text-xl font-bold">Welcome to my corner of the internet</h2>
+      <p class="leading-relaxed text-ink-2">
+        Here you can learn more&nbsp;<a href="/about" class="text-accent font-medium hover:underline">about me</a>, explore
+        my&nbsp;<a href="/resume" class="text-accent font-medium hover:underline">resume</a>, delve into
+        my&nbsp;<a href="/projects" class="text-accent font-medium hover:underline">projects</a>, analyze&nbsp;<a
+          href="/stats"
+          class="text-accent font-medium hover:underline">site statistics</a>, and easily get
+        in&nbsp;<a href="/contact" class="text-accent font-medium hover:underline">contact</a> with me. The source code for this
+        site is available&nbsp;<a
+          href="https://github.com/jaysoni-india/jaysoni-india.github.io"
+          target="_blank"
+          rel="noreferrer"
+          class="text-accent font-medium hover:underline">on GitHub</a>.
+      </p>
+    </article>
+
+    {
+      tiles.map((t, i) => (
+        <a
+          href={t.href}
+          data-reveal
+          style={`transition-delay: ${(i % 2) * 60}ms`}
+          class="card glow group flex items-start gap-4 rounded-2xl p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+        >
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-surface-2 text-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+            {t.emoji}
+          </span>
+          <span>
+            <span class="flex items-center gap-2 font-display text-lg font-bold">
+              {t.label}
+              <span class="text-accent opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0">→</span>
+            </span>
+            <span class="mt-1 block text-sm leading-relaxed text-ink-2">{t.desc}</span>
+          </span>
+        </a>
+      ))
+    }
+  </section>
+</BaseLayout>
